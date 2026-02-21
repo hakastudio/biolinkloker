@@ -5,7 +5,7 @@ import {
   Facebook, 
   ArrowRight, 
   Plus, 
-  Compass, 
+  Pin, 
   Zap, 
   X, 
   Sparkles,
@@ -71,10 +71,10 @@ export default function App() {
   const headline = "heri kurniawan";
 
   const socialIcons = [
-    { id: 'compass', url: '#', icon: <Compass size={20} /> },
-    { id: 'instagram', url: '#', icon: <Instagram size={20} /> },
-    { id: 'tiktok', url: '#', icon: <Music2 size={20} /> },
-    { id: 'facebook', url: '#', icon: <Facebook size={18} /> },
+    { id: 'pinterest', url: 'https://pin.it/775N84raM', icon: <Pin size={20} /> },
+    { id: 'instagram', url: 'https://www.instagram.com/heriikurniawann', icon: <Instagram size={20} /> },
+    { id: 'tiktok', url: 'https://www.tiktok.com/@heriikurniawann_', icon: <Music2 size={20} /> },
+    { id: 'facebook', url: 'https://www.facebook.com/backpakerann', icon: <Facebook size={18} /> },
   ];
 
   useEffect(() => {
