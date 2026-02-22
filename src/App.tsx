@@ -25,6 +25,7 @@ const links: LinkItem[] = [
   { title: 'APLIKASI KASIR', url: 'https://qoqo-pos.vercel.app/' },
   { title: 'EVENT TICKETING', url: 'https://www.eventkuy.web.id/' },
   { title: 'APLIKASI INVOICE', url: 'https://flowkas.hakastudio.online/' },
+  { title: 'PDF CONVERTER', url: 'https://pdfmaster-amber.vercel.app/' },
   { title: 'HUBUNGI KERJASAMA', url: 'https://bit.ly/4qx42z2' },
 ];
 
@@ -285,6 +286,8 @@ export default function App() {
             <motion.a
               key={link.title}
               href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
               variants={itemVariants}
               whileHover="hover"
               whileTap={{ scale: 0.92, transition: { type: "spring", stiffness: 400, damping: 10 } }}
