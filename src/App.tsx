@@ -25,7 +25,7 @@ const links: LinkItem[] = [
   { title: 'APLIKASI KASIR', url: 'https://qoqo-pos.vercel.app/' },
   { title: 'EVENT TICKETING', url: 'https://www.eventkuy.web.id/' },
   { title: 'APLIKASI INVOICE', url: 'https://flowkas.hakastudio.online/' },
-  { title: 'PDF CONVERTER', url: 'https://pdfmaster-amber.vercel.app/' },
+  { title: 'PDF CONVERTER', url: 'https://pdfmaster.web.id' },
   { title: 'HUBUNGI KERJASAMA', url: 'https://bit.ly/4qx42z2' },
 ];
 
