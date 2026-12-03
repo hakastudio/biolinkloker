@@ -53,7 +53,6 @@ body {
   text-align: center;
   color: var(--badge-blue);
   margin-bottom: 8px;
-  text-transform: lowercase;
 }
 
 .headline span {

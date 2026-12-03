@@ -1,0 +1,17 @@
+{
+  "name": "INFO LOKER LAMPUNG",
+  "short_name": "Loker Lampung",
+  "description": "Media Informasi lowongan kerja Lampung & Nasional Terpercaya",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFD200",
+  "theme_color": "#FFD200",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

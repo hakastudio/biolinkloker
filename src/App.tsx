@@ -1,33 +1,21 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Instagram, 
-  Facebook, 
-  ArrowRight, 
-  Plus, 
-  Pin, 
-  Zap, 
-  X, 
+import {
+  ArrowRight,
+  Plus,
+  Zap,
+  X,
   Sparkles,
-  ChevronUp,
-  Music2
+  ChevronUp
 } from 'lucide-react';
 import './index.css';
+import { links } from './main';
 
-interface LinkItem {
+export interface LinkItem {
   title: string;
   url: string;
   highlight?: boolean;
 }
-
-const links: LinkItem[] = [
-  { title: 'SAWERRIA', url: 'https://saweria.co/heriikurniawann', highlight: true },
-  { title: 'APLIKASI KASIR', url: 'https://qoqo-pos.vercel.app/' },
-  { title: 'EVENT TICKETING', url: 'https://www.eventkuy.web.id/' },
-  { title: 'APLIKASI INVOICE', url: 'https://flowkas.hakastudio.online/' },
-  { title: 'PDF CONVERTER', url: 'https://www.pdfmaster.web.id/' },
-  { title: 'HUBUNGI KERJASAMA', url: 'https://bit.ly/4qx42z2' },
-];
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -53,30 +41,12 @@ const itemVariants = {
   },
 };
 
-const floatVariants = {
-  animate: {
-    y: [0, -5, 0],
-    transition: {
-      duration: 3,
-      repeat: Infinity,
-      ease: "easeInOut" as const
-    }
-  }
-};
-
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [showPopup, setShowPopup] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [greeting, setGreeting] = useState("SELAMAT SIANG!");
-  const headline = "heri kurniawan";
-
-  const socialIcons = [
-    { id: 'pinterest', url: 'https://pin.it/775N84raM', icon: <Pin size={20} /> },
-    { id: 'instagram', url: 'https://www.instagram.com/heriikurniawann', icon: <Instagram size={20} /> },
-    { id: 'tiktok', url: 'https://www.tiktok.com/@heriikurniawann_', icon: <Music2 size={20} /> },
-    { id: 'facebook', url: 'https://www.facebook.com/backpakerann', icon: <Facebook size={18} /> },
-  ];
+  const headline = "INFO LOKER";
 
   useEffect(() => {
     // Dynamic Greeting Logic
@@ -113,25 +83,25 @@ export default function App() {
     <>
       <AnimatePresence>
         {showSplash && (
-          <motion.div 
+          <motion.div
             key="splash"
             className="intro-splash"
             initial={{ opacity: 1 }}
-            exit={{ 
+            exit={{
               y: '-100%',
-              transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } 
+              transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] }
             }}
           >
-            <motion.div 
+            <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.5 }}
               className="splash-logo"
             >
-              <div className="logo-box">HAKA</div>
-              <div className="logo-text">STUDIO</div>
+              <div className="logo-box">INFO</div>
+              <div className="logo-text">LOKER</div>
             </motion.div>
-            <motion.div 
+            <motion.div
               className="loading-bar"
               initial={{ width: 0 }}
               animate={{ width: 200 }}
@@ -148,29 +118,29 @@ export default function App() {
             <motion.div
               key={i}
               className="star"
-              initial={{ 
-                x: Math.random() * window.innerWidth - window.innerWidth / 2, 
+              initial={{
+                x: Math.random() * window.innerWidth - window.innerWidth / 2,
                 y: Math.random() * window.innerHeight - window.innerHeight / 2,
                 opacity: 0,
-                scale: 0 
+                scale: 0
               }}
-              animate={{ 
+              animate={{
                 x: [
-                  Math.random() * 100 - 50, 
-                  Math.random() * 100 - 50, 
+                  Math.random() * 100 - 50,
+                  Math.random() * 100 - 50,
                   Math.random() * 100 - 50
                 ],
                 y: [
-                  Math.random() * 100 - 50, 
-                  Math.random() * 100 - 50, 
+                  Math.random() * 100 - 50,
+                  Math.random() * 100 - 50,
                   Math.random() * 100 - 50
                 ],
                 opacity: [0.2, 0.8, 0.2],
                 scale: [Math.random() * 0.5 + 0.5, 1.2, Math.random() * 0.5 + 0.5]
               }}
-              transition={{ 
-                duration: Math.random() * 5 + 5, 
-                repeat: Infinity, 
+              transition={{
+                duration: Math.random() * 5 + 5,
+                repeat: Infinity,
                 ease: "easeInOut",
                 delay: Math.random() * 5
               }}
@@ -185,7 +155,7 @@ export default function App() {
         </div>
 
         {/* Intro Background Elements */}
-        <motion.div 
+        <motion.div
           className="bg-accent-circle"
           initial={{ scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -193,7 +163,7 @@ export default function App() {
         />
 
         {/* Greeting Badge */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
@@ -203,7 +173,7 @@ export default function App() {
         </motion.div>
 
         {/* Main Headline with Character Reveal */}
-        <div className="headline">
+        <h1 className="headline" aria-label="INFO LOKER LAMPUNG.">
           {headline.split("").map((char, i) => (
             <motion.span
               key={i}
@@ -225,58 +195,20 @@ export default function App() {
           >
             .
           </motion.span>
-        </div>
+        </h1>
 
-        <motion.p 
+        <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 0.8 }}
           className="bio-text"
         >
-          Membangun solusi digital yang fungsional dengan sentuhan estetika retro-modern.
+          Media Informasi lowongan kerja Lampung & Nasional Terpercaya
         </motion.p>
 
-        {/* Social Icons with Staggered Pop and Persistent Float */}
-        <motion.div 
-          className="social-icons"
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: { opacity: 0 },
-            visible: {
-              opacity: 1,
-              transition: { staggerChildren: 0.1, delayChildren: 1.6 }
-            }
-          }}
-        >
-          {socialIcons.map((item, i) => (
-            <motion.div
-              key={item.id}
-              variants={{
-                hidden: { scale: 0, opacity: 0 },
-                visible: { scale: 1, opacity: 1, transition: { type: 'spring', stiffness: 200, damping: 10 } }
-              }}
-            >
-              <motion.a
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="social-btn"
-                whileHover={{ scale: 1.15, rotate: 5, backgroundColor: 'var(--badge-blue)', color: 'white' }}
-                whileTap={{ scale: 0.9 }}
-                variants={floatVariants}
-                animate="animate"
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: i * 0.2 }}
-              >
-                {item.icon}
-              </motion.a>
-            </motion.div>
-          ))}
-        </motion.div>
-
         {/* Links List with Staggered Entrance and Living Animation */}
-        <motion.div 
-          className="link-container" 
+        <motion.div
+          className="link-container"
           style={{ width: '100%', gap: '12px' }}
           variants={containerVariants}
           initial="hidden"
@@ -291,19 +223,19 @@ export default function App() {
               variants={itemVariants}
               whileHover="hover"
               whileTap={{ scale: 0.92, transition: { type: "spring", stiffness: 400, damping: 10 } }}
-              animate={{ 
+              animate={{
                 y: [0, -4, 0],
-                transition: { 
-                  duration: 4, 
-                  repeat: Infinity, 
+                transition: {
+                  duration: 4,
+                  repeat: Infinity,
                   ease: "easeInOut",
-                  delay: i * 0.2 + 2 
+                  delay: i * 0.2 + 2
                 }
               }}
               className={`pill-card ${link.highlight ? 'highlight' : ''}`}
             >
               {/* Shimmer Effect */}
-              <motion.div 
+              <motion.div
                 className="shimmer"
                 variants={{
                   hover: { x: ['-100%', '100%'] }
@@ -311,7 +243,7 @@ export default function App() {
                 transition={{ duration: 1, ease: "easeInOut" }}
               />
 
-              <motion.div 
+              <motion.div
                 className="card-content"
                 variants={{
                   hover: { x: 5 }
@@ -328,7 +260,7 @@ export default function App() {
                 </div>
                 <span>{link.title}</span>
               </motion.div>
-              
+
               <motion.div
                 variants={{
                   hover: { x: 8, scale: 1.1, color: link.highlight ? '#FFFFFF' : '#0047FF' }
@@ -345,14 +277,14 @@ export default function App() {
       <AnimatePresence>
         {showPopup && (
           <>
-            <motion.div 
+            <motion.div
               className="popup-overlay"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setShowPopup(false)}
             />
-            <motion.div 
+            <motion.div
               className="welcome-popup"
               initial={{ scale: 0.8, opacity: 0, x: '-50%', y: '-40%' }}
               animate={{ scale: 1, opacity: 1, x: '-50%', y: '-50%' }}
@@ -364,7 +296,7 @@ export default function App() {
                 <strong>Selamat Datang!</strong>
                 <p>Senang melihat Anda di sini.</p>
               </div>
-              <motion.button 
+              <motion.button
                 className="close-popup"
                 onClick={() => setShowPopup(false)}
                 whileHover={{ scale: 1.1, backgroundColor: 'rgba(0,0,0,0.1)' }}
