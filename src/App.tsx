@@ -173,7 +173,7 @@ export default function App() {
         </motion.div>
 
         {/* Main Headline with Character Reveal */}
-        <h1 className="headline" aria-label="INFO LOKER LAMPUNG.">
+        <h1 className="headline" aria-label={`${headline}.`}>
           {headline.split("").map((char, i) => (
             <motion.span
               key={i}
